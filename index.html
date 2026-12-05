@@ -404,6 +404,24 @@
         flex-wrap: wrap;
         gap: 16px;
       }
+
+      .video-frame-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #0f172a;
+      }
+
+      .video-frame-wrap iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
     </style>
     <script type="application/ld+json">
       {
@@ -414,7 +432,7 @@
             "name": "Barcode Label Maker",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Chrome OS, Windows, macOS, Linux",
-            "softwareVersion": "1.0.0",
+            "softwareVersion": "1.0.1",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -428,7 +446,22 @@
               "300 DPI PNG, crisp vector SVG, and Print Sheet layouts (58x40 mm thermal, 4x6 in, A4 24-up, US Letter 30-up)",
               "100% offline processing with minimal permissions (sidePanel, storage) and zero telemetry"
             ],
-            "url": "https://webutilitystudio.github.io/barcode-label-maker-privacy/"
+            "url": "https://webutilitystudio.github.io/barcode-label-maker-privacy/",
+            "installUrl": "https://chromewebstore.google.com/detail/barcode-label-maker/hefkbaofiaphnidfkfmdfhbhhppogjlm",
+            "subjectOf": {
+              "@id": "https://www.youtube.com/watch?v=z8OhbtJH3Po"
+            }
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "https://www.youtube.com/watch?v=z8OhbtJH3Po",
+            "name": "Barcode Label Maker — Chrome Side Panel Demo (Single, Batch ZIP & Thermal Print)",
+            "description": "24-second product walkthrough of Barcode Label Maker: instant EAN-13 check digits, 50-code batch generation to ZIP, and borderless 58x40 mm thermal & A4 label sheets.",
+            "thumbnailUrl": "https://img.youtube.com/vi/z8OhbtJH3Po/maxresdefault.jpg",
+            "uploadDate": "2026-12-05T14:40:00Z",
+            "duration": "PT24S",
+            "contentUrl": "https://www.youtube.com/watch?v=z8OhbtJH3Po",
+            "embedUrl": "https://www.youtube-nocookie.com/embed/z8OhbtJH3Po"
           },
           {
             "@type": "FAQPage",
@@ -502,7 +535,7 @@
           </button>
           <a
             class="btn btn-primary"
-            href="https://chromewebstore.google.com/detail/barcode-label-maker/reviews"
+            href="https://chromewebstore.google.com/detail/barcode-label-maker/hefkbaofiaphnidfkfmdfhbhhppogjlm"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -529,13 +562,14 @@
           <div class="cta-group">
             <a
               class="btn btn-primary"
-              href="https://chromewebstore.google.com/detail/barcode-label-maker/reviews"
+              href="https://chromewebstore.google.com/detail/barcode-label-maker/hefkbaofiaphnidfkfmdfhbhhppogjlm"
               target="_blank"
               rel="noopener noreferrer"
             >
               Add to Chrome
             </a>
-            <a class="btn btn-emerald" href="#standards">9 Supported Standards</a>
+            <a class="btn btn-emerald" href="#demo-video">Watch Demo Video</a>
+            <a class="btn btn-outline" href="#standards">9 Supported Standards</a>
             <a class="btn btn-outline" href="./PRIVACY.md">Read Privacy Policy</a>
           </div>
         </div>
@@ -629,6 +663,37 @@
               Print exact millimeter thermal rolls (58×40 mm, 43×25 mm, 50×30 mm, 4×6 in) with a
               Borderless mode toggle or multi-SKU A4 (3×8) and US Letter (3×10) sheets.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo-video">
+        <h2 class="section-title">24-Second Product Walkthrough</h2>
+        <p class="section-sub">
+          See Single EAN-13 auto check-digit calculation, 50-label batch ZIP export, and borderless
+          58&times;40 mm thermal printing in action.
+        </p>
+        <div class="card">
+          <div class="video-frame-wrap">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/z8OhbtJH3Po"
+              title="Barcode Label Maker Demo Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <span style="font-size: 13.5px; color: var(--muted);">
+              Full HD 1080p walkthrough &middot; Hosted on YouTube
+            </span>
+            <a
+              class="btn btn-outline"
+              href="https://www.youtube.com/watch?v=z8OhbtJH3Po"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch on YouTube
+            </a>
           </div>
         </div>
       </section>
