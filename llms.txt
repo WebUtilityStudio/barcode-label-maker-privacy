@@ -1,0 +1,45 @@
+# Barcode Label Maker
+
+> Chrome Manifest V3 browser extension for offline single, batch, and thermal/sheet barcode label creation directly inside Google Chrome's persistent Side Panel.
+
+Barcode Label Maker helps e-commerce sellers, warehouse teams, logistics coordinators, and retail staff generate standards-compliant barcode labels without uploading product SKUs or commercial catalogs to remote servers. Every calculation, SVG/PNG export, ZIP bundle, and print layout runs 100% locally inside the user's browser.
+
+## Core Capabilities
+
+- **Persistent Side Panel UI (`sidePanel`)**: Opens alongside spreadsheets (Google Sheets, Excel Online), accounting/ERP systems (1C, MoySklad), or marketplace portals (Amazon Seller Central, Shopify, Wildberries, Ozon, Avito) and remains pinned across tab switches.
+- **Instant Single Label Studio**: Live preview with customizable Top Label (product title/brand), Bottom Label (SKU, size, color, price), bar width, height in px, margins, show/hide human-readable digits, and light/dark UI themes.
+- **High-Resolution Export**: Export crisp scalable vector **SVG**, **300 DPI print PNG**, **72 DPI screen PNG**, or copy directly to clipboard in one click.
+- **Batch & Sequence Generator**: Paste `code,title,subtitle` lists, import local `.csv` or `.txt` files, or auto-generate sequential SKU series (1 to 200 items) with per-format prefix templates and row validation. Exports all labels as a single local **ZIP archive** powered by `fflate`.
+- **Dedicated Print Sheet & Thermal Layout (`print.html`)**: Supports single-SKU copies (`×1`, `×10`, `×24`, `×30` quick presets) and multi-SKU batches sent directly from the Batch tab, with toggleable **Dashed Cut Border** vs **Borderless / No Border** mode for self-adhesive roll labels.
+- **Recent History**: Stores up to the last 10 generated barcodes locally in `chrome.storage.local` with one-click reload or clear.
+
+## Supported Barcode Formats (9 Standards)
+
+1. **Code 128 (`CODE128`)** — Universal alphanumeric standard (SKUs, bins, FNSKU, logistics, marketplaces).
+2. **EAN-13 (`EAN13`)** — 13-digit international GS1 retail format (enter 12 digits; auto check digit).
+3. **UPC-A (`UPC`)** — 12-digit North American retail format (enter 11 digits; auto check digit).
+4. **EAN-8 (`EAN8`)** — 8-digit compact retail code (enter 7 digits; auto check digit).
+5. **UPC-E (`UPCE`)** — Compact zero-suppressed 8-digit US retail code.
+6. **ITF-14 (`ITF14`)** — 14-digit carton, outer case, and pallet code (enter 13 digits; auto check digit).
+7. **Code 39 (`CODE39`)** — Classic industrial alphanumeric format for assets, hardware, and badges.
+8. **Code 93 (`CODE93`)** — High-density alphanumeric industrial/courier barcode.
+9. **Codabar (`codabar`)** — Numeric plus `A–D` start/stop symbols for archives, laboratories, and parcel slips.
+
+## Supported Thermal & Sheet Print Presets
+
+- **Thermal Roll Sizes**: `58×40 mm` (popular E-commerce / WB / Ozon / Avito thermal roll), `43×25 mm`, `50×30 mm`, `50×25 mm`, `4×6 in` (100×150 mm shipping), `2.25×1.25 in`.
+- **Standard Office Sheets**: `A4 (24 labels, 3×8 grid)` and `US Letter (30 labels, 3×10 grid)`.
+
+## Privacy & Architecture Guarantees
+
+- **Zero Network Calls & Zero Analytics**: No external CDNs, tracking pixels, cookies, telemetry, or remote API requests.
+- **Minimal MV3 Permissions**: Only `sidePanel` and `storage` (`chrome.storage.local`). `host_permissions` is empty; the extension never accesses or reads visited tab content.
+- **54 CWS Locales**: Complete localized UI strings (`public/_locales/`) and Chrome Web Store metadata (`store-listings/`).
+
+## Official Links
+
+- Landing Page: https://webutilitystudio.github.io/barcode-label-maker-privacy/
+- Privacy Policy: https://webutilitystudio.github.io/barcode-label-maker-privacy/PRIVACY.md
+- Uninstall Feedback: https://webutilitystudio.github.io/barcode-label-maker-privacy/uninstall.html
+- Chrome Web Store Reviews: https://chromewebstore.google.com/detail/barcode-label-maker/reviews
+- User Support Form: https://forms.gle/5cNPYt1mq9QMNvqy5

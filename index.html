@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barcode Label Maker — Offline Chrome Side Panel Barcode & Label Generator</title>
+    <meta
+      name="description"
+      content="Generate, customize, batch export (CSV/TXT to ZIP), and print thermal (58x40 mm, 4x6 in) & A4/US Letter barcode labels 100% offline in Chrome Side Panel. Supports Code 128, EAN-13, UPC-A, EAN-8, UPC-E, ITF-14, Code 39, Code 93, and Codabar."
+    />
+    <link rel="alternate" type="text/plain" title="LLM Context" href="./llms.txt" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('blm-site-theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-alt: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --emerald: #059669;
+        --emerald-soft: #ecfdf5;
+        --emerald-text: #065f46;
+        --blue-soft: #eff6ff;
+        --blue-text: #1e40af;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --bg: #090d16;
+        --surface: #131b2e;
+        --surface-alt: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --emerald: #10b981;
+        --emerald-soft: #064e3b;
+        --emerald-text: #d1fae5;
+        --blue-soft: #172554;
+        --blue-text: #bfdbfe;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 64px;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding: 10px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--text);
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 14px;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        text-decoration: none;
+      }
+
+      .btn-emerald {
+        background: var(--emerald);
+        color: #ffffff;
+      }
+
+      .btn-emerald:hover {
+        background: #047857;
+        text-decoration: none;
+      }
+
+      .btn-outline {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--border);
+      }
+
+      .btn-outline:hover {
+        background: var(--surface-alt);
+        text-decoration: none;
+      }
+
+      .hero {
+        padding: 52px 0 40px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      @media (max-width: 840px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 36px 0 28px;
+        }
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--blue-soft);
+        color: var(--blue-text);
+        border: 1px solid var(--border);
+      }
+
+      .pill-emerald {
+        background: var(--emerald-soft);
+        color: var(--emerald-text);
+      }
+
+      h1 {
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.15;
+        margin: 0 0 14px;
+        letter-spacing: -0.02em;
+      }
+
+      .lead {
+        font-size: 17px;
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+
+      .cta-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .preview-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+      }
+
+      .label-sheet-mock {
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 18px 16px;
+        text-align: center;
+      }
+
+      .label-header {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #334155;
+        margin-bottom: 8px;
+      }
+
+      .label-footer {
+        font-size: 12px;
+        font-weight: 600;
+        color: #475569;
+        margin-top: 6px;
+      }
+
+      .mock-meta {
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      section {
+        padding: 36px 0;
+      }
+
+      .section-title {
+        font-size: 24px;
+        margin: 0 0 8px;
+        letter-spacing: -0.01em;
+      }
+
+      .section-sub {
+        color: var(--muted);
+        margin: 0 0 24px;
+        font-size: 15px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      @media (max-width: 840px) {
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .table-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      th {
+        background: var(--surface-alt);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+      }
+
+      summary {
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details[open] summary {
+        margin-bottom: 8px;
+        color: var(--accent);
+      }
+
+      details p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 28px 0;
+        margin-top: 24px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Barcode Label Maker",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Chrome OS, Windows, macOS, Linux",
+            "softwareVersion": "1.0.0",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Persistent Chrome Side Panel workspace",
+              "9 barcode formats: Code 128, EAN-13, UPC-A, EAN-8, UPC-E, ITF-14, Code 39, Code 93, Codabar",
+              "Automatic check-digit calculation and real-time validation",
+              "Bulk CSV/TXT import and sequence generator up to 200 items with offline ZIP export",
+              "300 DPI PNG, crisp vector SVG, and Print Sheet layouts (58x40 mm thermal, 4x6 in, A4 24-up, US Letter 30-up)",
+              "100% offline processing with minimal permissions (sidePanel, storage) and zero telemetry"
+            ],
+            "url": "https://webutilitystudio.github.io/barcode-label-maker-privacy/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Barcode Label Maker work offline without sending my SKU data to servers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Barcode generation, check-digit calculation, SVG and 300 DPI PNG rendering, ZIP packaging via fflate, and print sheet formatting execute 100% locally inside your browser with zero external requests."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which barcode formats are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It supports 9 industry-standard formats: Code 128, EAN-13, UPC-A, EAN-8, UPC-E, ITF-14, Code 39, Code 93, and Codabar."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it automatically calculate check digits for EAN-13, UPC-A, and ITF-14?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Enter 12 digits for EAN-13, 11 digits for UPC-A, 7 digits for EAN-8 or UPC-E, or 13 digits for ITF-14 and the exact GS1 check digit is appended automatically."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I print directly to thermal label printers like Zebra, Brother, TSC, or Xprinter?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Use the dedicated Print Sheet tab with exact millimeter and inch presets including 58x40 mm, 43x25 mm, 50x30 mm, 4x6 in, and 2.25x1.25 in, plus a Borderless / No Border toggle for thermal roll stock."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does bulk barcode generation and ZIP export work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In the Batch tab, paste lines formatted as code,title,subtitle, import a CSV or TXT file, or generate up to 200 sequential codes automatically, then export the entire set as an offline PNG/SVG ZIP archive or send it straight to the Print Sheet grid."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does the extension request sidePanel and storage permissions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "sidePanel keeps the generator open beside spreadsheets, ERP tools, and marketplace seller dashboards without closing on tab clicks. storage saves preferences and recent barcode history locally on your device. No host permissions are requested."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <span class="brand-mark">BLM</span>
+          <span>Barcode Label Maker</span>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-outline" href="./llms.txt">llms.txt</a>
+          <a class="btn btn-outline" href="./PRIVACY.md">Privacy Policy</a>
+          <button id="theme-toggle" type="button" class="btn btn-outline" aria-label="Toggle theme">
+            Dark / Light
+          </button>
+          <a
+            class="btn btn-primary"
+            href="https://chromewebstore.google.com/detail/barcode-label-maker/reviews"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chrome Web Store
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <div class="pill-row">
+            <span class="pill">Chrome Side Panel</span>
+            <span class="pill pill-emerald">100% Offline Privacy</span>
+            <span class="pill">54 Languages</span>
+          </div>
+          <h1>Offline Barcode &amp; Label Generator Inside Chrome Side Panel</h1>
+          <p class="lead">
+            Create retail-ready Code 128, EAN-13, UPC-A, and ITF-14 labels alongside spreadsheets and
+            seller dashboards. Export 300 DPI PNG, crisp vector SVG, batch ZIP archives, and exact
+            thermal or A4 print sheets with zero cloud uploads.
+          </p>
+          <div class="cta-group">
+            <a
+              class="btn btn-primary"
+              href="https://chromewebstore.google.com/detail/barcode-label-maker/reviews"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Add to Chrome
+            </a>
+            <a class="btn btn-emerald" href="#standards">9 Supported Standards</a>
+            <a class="btn btn-outline" href="./PRIVACY.md">Read Privacy Policy</a>
+          </div>
+        </div>
+
+        <div class="preview-card" aria-label="Sample generated barcode label card">
+          <div class="label-sheet-mock">
+            <div class="label-header">NORDIC ROAST COFFEE · 250G</div>
+            <svg
+              viewBox="0 0 260 88"
+              width="240"
+              height="82"
+              role="img"
+              aria-label="Sample EAN-13 Barcode 4601234567893"
+            >
+              <rect width="260" height="88" fill="#ffffff" />
+              <g fill="#0f172a">
+                <rect x="16" y="6" width="3" height="62" />
+                <rect x="22" y="6" width="3" height="62" />
+                <rect x="30" y="6" width="5" height="54" />
+                <rect x="38" y="6" width="2" height="54" />
+                <rect x="44" y="6" width="6" height="54" />
+                <rect x="54" y="6" width="3" height="54" />
+                <rect x="61" y="6" width="5" height="54" />
+                <rect x="70" y="6" width="2" height="54" />
+                <rect x="76" y="6" width="6" height="54" />
+                <rect x="86" y="6" width="4" height="54" />
+                <rect x="94" y="6" width="2" height="54" />
+                <rect x="100" y="6" width="5" height="54" />
+                <rect x="110" y="6" width="3" height="54" />
+                <rect x="118" y="6" width="3" height="62" />
+                <rect x="124" y="6" width="3" height="62" />
+                <rect x="132" y="6" width="5" height="54" />
+                <rect x="141" y="6" width="2" height="54" />
+                <rect x="147" y="6" width="6" height="54" />
+                <rect x="157" y="6" width="4" height="54" />
+                <rect x="165" y="6" width="2" height="54" />
+                <rect x="171" y="6" width="5" height="54" />
+                <rect x="180" y="6" width="3" height="54" />
+                <rect x="187" y="6" width="6" height="54" />
+                <rect x="197" y="6" width="2" height="54" />
+                <rect x="203" y="6" width="5" height="54" />
+                <rect x="212" y="6" width="4" height="54" />
+                <rect x="220" y="6" width="6" height="54" />
+                <rect x="231" y="6" width="3" height="62" />
+                <rect x="237" y="6" width="3" height="62" />
+              </g>
+              <text
+                x="130"
+                y="81"
+                text-anchor="middle"
+                font-family="ui-monospace, Menlo, monospace"
+                font-size="13"
+                font-weight="700"
+                fill="#0f172a"
+              >
+                4 601234 567893
+              </text>
+            </svg>
+            <div class="label-footer">SKU-0042 · SIZE M · 58×40 MM</div>
+          </div>
+          <div class="mock-meta">
+            <span>Format: EAN-13 (Auto Checksum)</span>
+            <span>Export: 300 DPI PNG / SVG</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Built for E-Commerce, Warehouses &amp; Retail Operations</h2>
+        <p class="section-sub">
+          Zero cloud queues, zero watermarks, and only two minimal Manifest V3 permissions.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Persistent Side Panel</h3>
+            <p>
+              Stays pinned beside Google Sheets, 1C, Shopify, Amazon Seller Central, Ozon, or
+              Wildberries tabs while you copy SKUs without losing state.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Batch &amp; Sequence ZIP</h3>
+            <p>
+              Paste lists (<code>code,title,subtitle</code>), import CSV/TXT files, or generate up
+              to 200 sequential labels and download everything in a local ZIP.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Thermal &amp; Sheet Print</h3>
+            <p>
+              Print exact millimeter thermal rolls (58×40 mm, 43×25 mm, 50×30 mm, 4×6 in) with a
+              Borderless mode toggle or multi-SKU A4 (3×8) and US Letter (3×10) sheets.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="standards">
+        <h2 class="section-title">Supported Barcode Standards (9 Formats)</h2>
+        <p class="section-sub">
+          Every format includes real-time character validation and GS1/ISO check-digit support.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Length / Input Rule</th>
+                <th>Primary Use Cases</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Code 128</strong></td>
+                <td class="mono">Full ASCII alphanumeric</td>
+                <td>Universal SKU labels, warehouse bins, Amazon FNSKU, logistics, Wildberries &amp; Ozon</td>
+              </tr>
+              <tr>
+                <td><strong>EAN-13</strong></td>
+                <td class="mono">12 digits (+ auto 13th checksum)</td>
+                <td>International GS1 retail point-of-sale and marketplace GTIN</td>
+              </tr>
+              <tr>
+                <td><strong>UPC-A</strong></td>
+                <td class="mono">11 digits (+ auto 12th checksum)</td>
+                <td>North American (US &amp; Canada) retail POS and catalog barcodes</td>
+              </tr>
+              <tr>
+                <td><strong>EAN-8</strong></td>
+                <td class="mono">7 digits (+ auto 8th checksum)</td>
+                <td>Compact packaging, cosmetics vials, stationery, small consumer items</td>
+              </tr>
+              <tr>
+                <td><strong>UPC-E</strong></td>
+                <td class="mono">6–8 digits (zero-compressed)</td>
+                <td>Space-constrained US retail labels and small goods</td>
+              </tr>
+              <tr>
+                <td><strong>ITF-14</strong></td>
+                <td class="mono">13 digits (+ auto 14th checksum)</td>
+                <td>Corrugated shipping cartons, master cases, and warehouse pallets</td>
+              </tr>
+              <tr>
+                <td><strong>Code 39</strong></td>
+                <td class="mono">A–Z, 0–9, - . $ / + % space</td>
+                <td>Automotive, manufacturing assets, hardware inventory, ID badges</td>
+              </tr>
+              <tr>
+                <td><strong>Code 93</strong></td>
+                <td class="mono">High-density ASCII alphanumeric</td>
+                <td>Postal bags, compact courier parcels, medical sample racks</td>
+              </tr>
+              <tr>
+                <td><strong>Codabar</strong></td>
+                <td class="mono">Digits &amp; start/stop (A–D)</td>
+                <td>Libraries, archive shelves, laboratories, parcel slips</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Direct technical answers about offline execution and print accuracy.</p>
+        <div class="faq-list">
+          <details open>
+            <summary>Does Barcode Label Maker work offline without sending my SKU data to servers?</summary>
+            <p>
+              Yes. Barcode generation, check-digit calculation, SVG and 300 DPI PNG rendering, ZIP
+              packaging via fflate, and print sheet formatting execute 100% locally inside your
+              browser with zero external requests.
+            </p>
+          </details>
+          <details>
+            <summary>Which barcode formats are supported?</summary>
+            <p>
+              It supports 9 industry-standard formats: Code 128, EAN-13, UPC-A, EAN-8, UPC-E,
+              ITF-14, Code 39, Code 93, and Codabar.
+            </p>
+          </details>
+          <details>
+            <summary>Does it automatically calculate check digits for EAN-13, UPC-A, and ITF-14?</summary>
+            <p>
+              Yes. Enter 12 digits for EAN-13, 11 digits for UPC-A, 7 digits for EAN-8 or UPC-E, or
+              13 digits for ITF-14 and the exact GS1 check digit is appended automatically.
+            </p>
+          </details>
+          <details>
+            <summary>Can I print directly to thermal label printers like Zebra, Brother, TSC, or Xprinter?</summary>
+            <p>
+              Yes. Use the dedicated Print Sheet tab with exact millimeter and inch presets
+              including 58×40 mm, 43×25 mm, 50×30 mm, 4×6 in, and 2.25×1.25 in, plus a Borderless /
+              No Border toggle for thermal roll stock.
+            </p>
+          </details>
+          <details>
+            <summary>How does bulk barcode generation and ZIP export work?</summary>
+            <p>
+              In the Batch tab, paste lines formatted as <code>code,title,subtitle</code>, import a
+              CSV or TXT file, or generate up to 200 sequential codes automatically, then export the
+              entire set as an offline PNG/SVG ZIP archive or send it straight to the Print Sheet grid.
+            </p>
+          </details>
+          <details>
+            <summary>Why does the extension request sidePanel and storage permissions?</summary>
+            <p>
+              <code>sidePanel</code> keeps the generator open beside spreadsheets, ERP tools, and
+              marketplace seller dashboards without closing on tab clicks. <code>storage</code> saves
+              preferences and recent barcode history locally on your device. No host permissions are requested.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-row">
+        <div>&copy; 2026 Barcode Label Maker &middot; 100% Local Processing &middot; MV3 Compliant</div>
+        <div class="footer-links">
+          <a href="./PRIVACY.md">Privacy Policy</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="./uninstall.html">Uninstall Survey</a>
+          <a href="https://forms.gle/5cNPYt1mq9QMNvqy5" target="_blank" rel="noopener noreferrer">Feedback</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('blm-site-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>

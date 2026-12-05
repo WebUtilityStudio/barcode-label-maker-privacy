@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback — Barcode Label Maker</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-alt: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --success-bg: #ecfdf5;
+        --success-border: #10b981;
+        --success-text: #065f46;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --bg: #090d16;
+        --surface: #131b2e;
+        --surface-alt: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --success-bg: #064e3b;
+        --success-border: #34d399;
+        --success-text: #ecfdf5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        line-height: 1.5;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 560px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+
+      .header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+
+      .bars {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 4px 6px;
+        border-radius: 6px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+      }
+
+      .bars span {
+        display: inline-block;
+        height: 14px;
+        background: #0f172a;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        line-height: 1.25;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .theme-btn {
+        flex-shrink: 0;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .theme-btn:hover {
+        border-color: var(--accent);
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: border-color 0.15s ease;
+      }
+
+      .option:hover {
+        border-color: var(--accent);
+      }
+
+      .option input[type='radio'] {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      label.field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--muted);
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 92px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        resize: vertical;
+      }
+
+      textarea:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      .actions {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .privacy-note {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .submit-btn {
+        padding: 11px 20px;
+        border: 0;
+        border-radius: 9px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .submit-btn:hover {
+        background: var(--accent-hover);
+      }
+
+      .error-msg {
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #ef4444;
+        display: none;
+      }
+
+      .thank-you {
+        display: none;
+        padding: 18px;
+        border-radius: 10px;
+        background: var(--success-bg);
+        border: 1px solid var(--success-border);
+        color: var(--success-text);
+      }
+
+      .thank-you h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+
+      .thank-you p {
+        margin: 0;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="header">
+        <div>
+          <div class="brand">
+            <span class="bars" aria-hidden="true">
+              <span style="width: 2px"></span>
+              <span style="width: 1px"></span>
+              <span style="width: 3px"></span>
+              <span style="width: 1px"></span>
+              <span style="width: 2px"></span>
+            </span>
+            <span>Barcode Label Maker</span>
+          </div>
+          <h1>Why did you uninstall Barcode Label Maker?</h1>
+          <p class="subtitle">
+            Quick anonymous exit survey — your feedback guides future barcode formats and print layouts.
+          </p>
+        </div>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme">
+          Theme
+        </button>
+      </div>
+
+      <form id="survey-form" novalidate>
+        <div class="options" role="radiogroup" aria-label="Uninstall reason">
+          <label class="option">
+            <input type="radio" name="reason" value="missing_format" />
+            <span>Needed a barcode format not included yet (e.g., QR / DataMatrix)</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="reason" value="print_layout" />
+            <span>My thermal printer or sheet label size was not available</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="reason" value="one_time_task" />
+            <span>I only needed it for a quick one-time task</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="reason" value="bug_or_scanning" />
+            <span>Encountered an export, UI, or scanner issue</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="reason" value="other" />
+            <span>Other reason (please describe below)</span>
+          </label>
+        </div>
+
+        <label class="field-label" for="details">
+          Additional details (optional — e.g., label dimensions in mm/inches or format name)
+        </label>
+        <textarea
+          id="details"
+          name="details"
+          placeholder="Example: Needed 75x50 mm thermal preset or GS1-128 support..."
+        ></textarea>
+
+        <p id="form-error" class="error-msg">Please select one option above before submitting.</p>
+
+        <div class="actions">
+          <span class="privacy-note">100% static page — no cookies or tracking scripts.</span>
+          <button class="submit-btn" type="submit">Send Feedback</button>
+        </div>
+      </form>
+
+      <section id="thank-you-box" class="thank-you" aria-live="polite">
+        <h2>Thank you for your feedback!</h2>
+        <p id="thank-you-detail">
+          Your response has been recorded locally in this session. You can close this tab anytime.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggleBtn = document.getElementById('theme-toggle');
+        var prefersDark =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        function setDark(isDark) {
+          root.classList.toggle('dark', isDark);
+          toggleBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        }
+
+        setDark(prefersDark);
+
+        toggleBtn.addEventListener('click', function () {
+          setDark(!root.classList.contains('dark'));
+        });
+
+        var form = document.getElementById('survey-form');
+        var err = document.getElementById('form-error');
+        var thankYou = document.getElementById('thank-you-box');
+        var thankDetail = document.getElementById('thank-you-detail');
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var selected = form.querySelector('input[name="reason"]:checked');
+          if (!selected) {
+            err.style.display = 'block';
+            return;
+          }
+          err.style.display = 'none';
+          var note = document.getElementById('details').value.trim();
+          if (note) {
+            thankDetail.textContent =
+              'Thank you for sharing "' +
+              note.slice(0, 120) +
+              '". You can close this tab anytime.';
+          }
+          form.style.display = 'none';
+          thankYou.style.display = 'block';
+        });
+      })();
+    </script>
+  </body>
+</html>
