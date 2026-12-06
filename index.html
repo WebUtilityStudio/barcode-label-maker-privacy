@@ -9,6 +9,11 @@
       content="Generate, customize, batch export (CSV/TXT to ZIP), and print thermal (58x40 mm, 4x6 in) & A4/US Letter barcode labels 100% offline in Chrome Side Panel. Supports Code 128, EAN-13, UPC-A, EAN-8, UPC-E, ITF-14, Code 39, Code 93, and Codabar."
     />
     <link rel="alternate" type="text/plain" title="LLM Context" href="./llms.txt" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%232563EB'/%3E%3Crect x='6' y='7' width='4' height='22' fill='%23FFFFFF'/%3E%3Crect x='12' y='7' width='2' height='22' fill='%23FFFFFF'/%3E%3Crect x='16' y='7' width='4' height='22' fill='%23FFFFFF'/%3E%3Crect x='22' y='7' width='2' height='22' fill='%23FFFFFF'/%3E%3Crect x='26' y='7' width='4' height='22' fill='%23FFFFFF'/%3E%3Crect x='3' y='16.5' width='30' height='3' rx='1.5' fill='%23F59E0B'/%3E%3C/svg%3E"
+    />
     <script>
       (function () {
         try {
@@ -105,17 +110,11 @@
       }
 
       .brand-mark {
-        width: 34px;
-        height: 34px;
-        border-radius: 8px;
-        background: var(--accent);
-        color: #ffffff;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        font-size: 14px;
-        letter-spacing: -0.02em;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: block;
+        flex-shrink: 0;
       }
 
       .nav-actions {
@@ -524,7 +523,23 @@
     <header>
       <div class="container nav">
         <div class="brand">
-          <span class="brand-mark">BLM</span>
+          <svg
+            class="brand-mark"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 36 36"
+            width="36"
+            height="36"
+            role="img"
+            aria-label="Barcode Label Maker logo"
+          >
+            <rect width="36" height="36" rx="9" fill="#2563EB" />
+            <rect x="6" y="7" width="4" height="22" fill="#FFFFFF" />
+            <rect x="12" y="7" width="2" height="22" fill="#FFFFFF" />
+            <rect x="16" y="7" width="4" height="22" fill="#FFFFFF" />
+            <rect x="22" y="7" width="2" height="22" fill="#FFFFFF" />
+            <rect x="26" y="7" width="4" height="22" fill="#FFFFFF" />
+            <rect x="3" y="16.5" width="30" height="3" rx="1.5" fill="#F59E0B" />
+          </svg>
           <span>Barcode Label Maker</span>
         </div>
         <div class="nav-actions">
