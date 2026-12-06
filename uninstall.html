@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Feedback — Barcode Label Maker</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%232563EB'/%3E%3Crect x='6' y='7' width='4' height='22' fill='%23FFFFFF'/%3E%3Crect x='12' y='7' width='2' height='22' fill='%23FFFFFF'/%3E%3Crect x='16' y='7' width='4' height='22' fill='%23FFFFFF'/%3E%3Crect x='22' y='7' width='2' height='22' fill='%23FFFFFF'/%3E%3Crect x='26' y='7' width='4' height='22' fill='%23FFFFFF'/%3E%3Crect x='3' y='16.5' width='30' height='3' rx='1.5' fill='%23F59E0B'/%3E%3C/svg%3E"
+    />
     <style>
       :root {
         --bg: #f8fafc;
@@ -79,20 +84,12 @@
         margin-bottom: 8px;
       }
 
-      .bars {
-        display: inline-flex;
-        align-items: center;
-        gap: 2px;
-        padding: 4px 6px;
-        border-radius: 6px;
-        background: #ffffff;
-        border: 1px solid var(--border);
-      }
-
-      .bars span {
-        display: inline-block;
-        height: 14px;
-        background: #0f172a;
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: block;
+        flex-shrink: 0;
       }
 
       h1 {
@@ -266,13 +263,23 @@
       <div class="header">
         <div>
           <div class="brand">
-            <span class="bars" aria-hidden="true">
-              <span style="width: 2px"></span>
-              <span style="width: 1px"></span>
-              <span style="width: 3px"></span>
-              <span style="width: 1px"></span>
-              <span style="width: 2px"></span>
-            </span>
+            <svg
+              class="brand-mark"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 36 36"
+              width="32"
+              height="32"
+              role="img"
+              aria-label="Barcode Label Maker logo"
+            >
+              <rect width="36" height="36" rx="9" fill="#2563EB" />
+              <rect x="6" y="7" width="4" height="22" fill="#FFFFFF" />
+              <rect x="12" y="7" width="2" height="22" fill="#FFFFFF" />
+              <rect x="16" y="7" width="4" height="22" fill="#FFFFFF" />
+              <rect x="22" y="7" width="2" height="22" fill="#FFFFFF" />
+              <rect x="26" y="7" width="4" height="22" fill="#FFFFFF" />
+              <rect x="3" y="16.5" width="30" height="3" rx="1.5" fill="#F59E0B" />
+            </svg>
             <span>Barcode Label Maker</span>
           </div>
           <h1>Why did you uninstall Barcode Label Maker?</h1>
