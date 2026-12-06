@@ -236,6 +236,29 @@
         margin: 0;
         font-size: 14px;
       }
+
+      .card-footer {
+        margin-top: 20px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .card-footer a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .card-footer a:hover {
+        text-decoration: underline;
+      }
     </style>
   </head>
   <body>
@@ -309,6 +332,21 @@
           Your response has been recorded locally in this session. You can close this tab anytime.
         </p>
       </section>
+
+      <div class="card-footer">
+        <span>Zero cookies · Static GitHub Page</span>
+        <div>
+          <a href="./">Overview</a>
+          &nbsp;·&nbsp;
+          <a href="./privacy.html">Privacy Policy</a>
+          &nbsp;·&nbsp;
+          <a href="https://chromewebstore.google.com/detail/barcode-label-maker/hefkbaofiaphnidfkfmdfhbhhppogjlm" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.youtube.com/channel/UCldIDpcExVdxWv-Wg-YnRtA" target="_blank" rel="noopener noreferrer">YouTube</a>
+          &nbsp;·&nbsp;
+          <a href="https://webutilitystudio.github.io/">WebUtilityStudio</a>
+        </div>
+      </div>
     </main>
 
     <script>

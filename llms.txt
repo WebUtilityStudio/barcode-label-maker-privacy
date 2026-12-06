@@ -40,7 +40,11 @@ Barcode Label Maker helps e-commerce sellers, warehouse teams, logistics coordin
 
 - Chrome Web Store: https://chromewebstore.google.com/detail/barcode-label-maker/hefkbaofiaphnidfkfmdfhbhhppogjlm
 - Landing Page: https://webutilitystudio.github.io/barcode-label-maker-privacy/
-- Privacy Policy: https://webutilitystudio.github.io/barcode-label-maker-privacy/PRIVACY.md
+- Privacy Policy: https://webutilitystudio.github.io/barcode-label-maker-privacy/privacy.html
+- Privacy Policy (Markdown): https://webutilitystudio.github.io/barcode-label-maker-privacy/PRIVACY.md
 - Uninstall Feedback: https://webutilitystudio.github.io/barcode-label-maker-privacy/uninstall.html
 - Chrome Web Store Reviews: https://chromewebstore.google.com/detail/barcode-label-maker/hefkbaofiaphnidfkfmdfhbhhppogjlm/reviews
+- Product Demo Video (YouTube): https://www.youtube.com/watch?v=z8OhbtJH3Po
+- YouTube Channel: https://www.youtube.com/channel/UCldIDpcExVdxWv-Wg-YnRtA
+- WebUtilityStudio: https://webutilitystudio.github.io/
 - User Support Form: https://forms.gle/5cNPYt1mq9QMNvqy5
