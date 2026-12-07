@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help, FAQ &amp; Contact Support — Barcode Label Maker | WebUtilityStudio</title>
+    <meta
+      name="description"
+      content="Help, frequently asked questions, thermal print tips, and direct support for Barcode Label Maker Chrome Side Panel extension by WebUtilityStudio."
+    />
+    <link rel="canonical" href="https://webutilitystudio.github.io/barcode-label-maker-privacy/support.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WebUtilityStudio" />
+    <meta property="og:title" content="Help, FAQ &amp; Contact Support — Barcode Label Maker" />
+    <meta
+      property="og:description"
+      content="Answers to common questions, thermal & office label print setup help, and feature request or bug report form for Barcode Label Maker."
+    />
+    <meta property="og:url" content="https://webutilitystudio.github.io/barcode-label-maker-privacy/support.html" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%232563EB'/%3E%3Crect x='6' y='7' width='4' height='22' fill='%23FFFFFF'/%3E%3Crect x='12' y='7' width='2' height='22' fill='%23FFFFFF'/%3E%3Crect x='16' y='7' width='4' height='22' fill='%23FFFFFF'/%3E%3Crect x='22' y='7' width='2' height='22' fill='%23FFFFFF'/%3E%3Crect x='26' y='7' width='4' height='22' fill='%23FFFFFF'/%3E%3Crect x='3' y='16.5' width='30' height='3' rx='1.5' fill='%23F59E0B'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('blm-site-theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-alt: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --emerald: #059669;
+        --emerald-soft: #ecfdf5;
+        --emerald-text: #065f46;
+        --blue-soft: #eff6ff;
+        --blue-text: #1e40af;
+        --danger: #b91c1c;
+      }
+
+      html.dark {
+        color-scheme: dark;
+        --bg: #090d16;
+        --surface: #131b2e;
+        --surface-alt: #1e293b;
+        --border: #334155;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --emerald: #10b981;
+        --emerald-soft: #064e3b;
+        --emerald-text: #d1fae5;
+        --blue-soft: #172554;
+        --blue-text: #bfdbfe;
+        --danger: #f87171;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container { max-width: 1080px; width: 100%; margin: 0 auto; padding: 0 20px; }
+
+      header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 10px 20px;
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 700;
+        font-size: 16px;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13.5px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      .btn-outline {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--border);
+      }
+
+      .btn-outline:hover {
+        background: var(--surface-alt);
+      }
+
+      .btn-active {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      main {
+        flex: 1;
+        padding: 32px 20px 52px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 720px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--accent);
+        border-radius: 14px;
+        padding: 28px 26px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      }
+
+      @media (max-width: 600px) {
+        .card { padding: 22px 18px; }
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--blue-soft);
+        color: var(--blue-text);
+        border: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(23px, 3.6vw, 30px);
+        line-height: 1.22;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: 19px;
+        letter-spacing: -0.01em;
+      }
+
+      .subtitle {
+        margin: 0 0 20px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      details {
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 16px;
+      }
+
+      summary {
+        font-weight: 600;
+        font-size: 14.5px;
+        cursor: pointer;
+        list-style: none;
+        color: var(--text);
+      }
+
+      summary::-webkit-details-marker { display: none; }
+
+      details[open] summary {
+        margin-bottom: 8px;
+        color: var(--accent);
+      }
+
+      details p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12.5px;
+        padding: 2px 5px;
+        border-radius: 5px;
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 14px 0 18px;
+      }
+
+      @media (max-width: 600px) {
+        .options { grid-template-columns: 1fr; }
+      }
+
+      .option {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 11px 13px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        transition: border-color 0.15s ease;
+      }
+
+      .option:hover { border-color: var(--accent); }
+
+      .option input[type='radio'] {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--accent);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      label.field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin: 14px 0 6px;
+        color: var(--muted);
+      }
+
+      textarea,
+      input[type='email'] {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+      }
+
+      textarea {
+        min-height: 104px;
+        resize: vertical;
+      }
+
+      textarea:focus,
+      input[type='email']:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+
+      .error-msg {
+        margin: 10px 0 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--danger);
+        display: none;
+      }
+
+      .error-msg.visible { display: block; }
+
+      .actions {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .submit-btn {
+        padding: 11px 20px;
+        border: 0;
+        border-radius: 9px;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .submit-btn:hover { background: var(--accent-hover); }
+
+      .status-box {
+        display: none;
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: 10px;
+        background: var(--emerald-soft);
+        border: 1px solid var(--emerald);
+        font-size: 14px;
+        color: var(--emerald-text);
+      }
+
+      .status-box.visible { display: block; }
+
+      .status-actions {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .copy-btn {
+        padding: 8px 13px;
+        border-radius: 8px;
+        border: 1px solid var(--emerald);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      footer {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 24px 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .footer-links a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .footer-links a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 36 36" width="32" height="32" role="img" aria-label="Barcode Label Maker logo">
+            <rect width="36" height="36" rx="9" fill="#2563EB" />
+            <rect x="6" y="7" width="4" height="22" fill="#FFFFFF" />
+            <rect x="12" y="7" width="2" height="22" fill="#FFFFFF" />
+            <rect x="16" y="7" width="4" height="22" fill="#FFFFFF" />
+            <rect x="22" y="7" width="2" height="22" fill="#FFFFFF" />
+            <rect x="26" y="7" width="4" height="22" fill="#FFFFFF" />
+            <rect x="3" y="16.5" width="30" height="3" rx="1.5" fill="#F59E0B" />
+          </svg>
+          <span>Barcode Label Maker</span>
+        </a>
+
+        <nav class="nav-actions" aria-label="Main navigation">
+          <a class="btn btn-outline" href="./">Website</a>
+          <a class="btn btn-outline" href="./privacy.html">Privacy</a>
+          <a class="btn btn-outline btn-active" href="./support.html">Support</a>
+          <a class="btn btn-outline" href="https://webutilitystudio.github.io/" target="_blank" rel="noopener noreferrer">WebUtilityStudio</a>
+          <a class="btn btn-outline" href="https://www.youtube.com/@webutilitystudio" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <button id="theme-toggle" class="btn btn-outline" type="button" aria-label="Toggle light or dark theme">
+            Dark / Light
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-label="Frequently Asked Questions">
+        <span class="badge">WebUtilityStudio · Support Center</span>
+        <h1>Help, FAQ &amp; Contact Support</h1>
+        <p class="subtitle">
+          Quick answers on GS1 check digits, thermal roll presets, batch ZIP archives, and Chrome print setup — or send us a feature request or bug report below.
+        </p>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Which barcode standards and check digits are supported?</summary>
+            <p>
+              Barcode Label Maker supports <strong>Code 128</strong>, <strong>EAN-13</strong> (12 digits + auto checksum), <strong>UPC-A</strong> (11 digits + auto checksum), <strong>EAN-8</strong>, <strong>UPC-E</strong>, <strong>ITF-14</strong>, <strong>Code 39</strong>, <strong>Code 93</strong>, and <strong>Codabar</strong> across 54 languages.
+            </p>
+          </details>
+          <details>
+            <summary>How do I avoid extra page margins on 58×40 mm or 4×6 in thermal printers?</summary>
+            <p>
+              Open the <strong>Print Sheet</strong> tab, choose your millimeter or inch roll preset, toggle <strong>Borderless / No Border</strong> if your adhesive stock already has die-cut edges, and set Chrome's print dialog margins to <em>None</em> at <em>100% scale</em>.
+            </p>
+          </details>
+          <details>
+            <summary>How can I generate a batch ZIP bundle from spreadsheets or SKU ranges?</summary>
+            <p>
+              In the <strong>Batch</strong> tab, paste <code>code,title,subtitle</code> lines, load a local <code>.csv</code> / <code>.txt</code> file, or generate up to 200 sequential barcodes and download all SVG/PNG labels in one offline ZIP archive or send them straight to Print Sheet.
+            </p>
+          </details>
+          <details>
+            <summary>Does the extension upload my SKU list or read open tabs?</summary>
+            <p>
+              No. Processing is 100% offline with zero external servers, zero analytics, and empty <code>host_permissions</code>. Only local preferences and recent items remain in <code>chrome.storage.local</code>.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Contact Support Form">
+        <h2>Contact Support</h2>
+        <p class="subtitle">
+          Need another thermal paper size or barcode standard, found an edge case, or have a setup question? Share details below.
+        </p>
+
+        <form id="support-form" novalidate>
+          <div class="options" role="radiogroup" aria-label="Support topic">
+            <label class="option">
+              <input type="radio" name="topic" value="Feature Request" />
+              <span>Feature Request</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="topic" value="Bug Report" />
+              <span>Bug Report</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="topic" value="Question / Setup Help" />
+              <span>Question / Setup Help</span>
+            </label>
+          </div>
+
+          <label class="field-label" for="details">
+            Description (label size in mm/inches, barcode standard, or question)
+          </label>
+          <textarea
+            id="details"
+            name="details"
+            placeholder="Example: Requesting 75x50 mm thermal preset, or question about EAN-13 check digits..."
+          ></textarea>
+
+          <label class="field-label" for="reply-email">
+            Your email (optional — if sharing via Chrome Web Store Support)
+          </label>
+          <input
+            id="reply-email"
+            name="replyEmail"
+            type="email"
+            placeholder="you@example.com (optional)"
+          />
+
+          <p id="error-msg" class="error-msg" role="alert">
+            Please choose a topic or write a brief description before sending.
+          </p>
+
+          <div class="actions">
+            <button type="submit" class="submit-btn">Send Support Message</button>
+          </div>
+        </form>
+
+        <section id="status-box" class="status-box" aria-live="polite">
+          <strong>Support summary ready!</strong> Because this page runs 100% statically with zero tracking servers, copy the formatted note below and post it directly on our Chrome Web Store Support tab.
+          <div class="status-actions">
+            <button type="button" id="copy-btn" class="copy-btn">Copy Support Message</button>
+            <a
+              class="copy-btn"
+              href="https://chromewebstore.google.com/detail/barcode-label-maker/hefkbaofiaphnidfkfmdfhbhhppogjlm/support"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Chrome Web Store Support ↗
+            </a>
+            <span id="copy-confirm"></span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-row">
+        <div>&copy; 2026 WebUtilityStudio &middot; 100% Offline &middot; Manifest V3 Compliant</div>
+        <div class="footer-links">
+          <a href="./">Website</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="https://chromewebstore.google.com/detail/barcode-label-maker/hefkbaofiaphnidfkfmdfhbhhppogjlm" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+          <a href="https://www.youtube.com/watch?v=z8OhbtJH3Po" target="_blank" rel="noopener noreferrer">Watch Demo</a>
+          <a href="https://www.youtube.com/@webutilitystudio" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://webutilitystudio.github.io/">More Tools</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('theme-toggle');
+        if (btn) {
+          function syncLabel() {
+            btn.textContent = document.documentElement.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+          }
+          syncLabel();
+          btn.addEventListener('click', function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            syncLabel();
+            try {
+              localStorage.setItem('blm-site-theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+          });
+        }
+
+        var form = document.getElementById('support-form');
+        var detailsEl = document.getElementById('details');
+        var emailEl = document.getElementById('reply-email');
+        var errorEl = document.getElementById('error-msg');
+        var statusEl = document.getElementById('status-box');
+        var copyBtn = document.getElementById('copy-btn');
+        var copyConfirm = document.getElementById('copy-confirm');
+        var lastBody = '';
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var checked = form.querySelector('input[name="topic"]:checked');
+          var topic = checked ? checked.value : '';
+          var details = (detailsEl.value || '').trim();
+          var email = (emailEl.value || '').trim();
+
+          if (!topic && !details) {
+            errorEl.classList.add('visible');
+            return;
+          }
+          errorEl.classList.remove('visible');
+
+          var finalTopic = topic || 'Support Inquiry';
+          lastBody =
+            'Topic: ' + finalTopic + '\n' +
+            'Details: ' + (details || '(none)') + '\n' +
+            'Contact: ' + (email || '(not provided)') + '\n' +
+            'Extension ID: hefkbaofiaphnidfkfmdfhbhhppogjlm\n';
+
+          statusEl.classList.add('visible');
+        });
+
+        copyBtn.addEventListener('click', function () {
+          if (!lastBody) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastBody).then(function () {
+              copyConfirm.textContent = 'Copied!';
+            });
+          } else {
+            copyConfirm.textContent = 'Ready to copy.';
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

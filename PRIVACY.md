@@ -44,4 +44,4 @@ Barcode Label Maker complies strictly with the [Chrome Web Store User Data Polic
 
 ## 5. Contact
 
-If you have questions about this Privacy Policy, you can contact **WebUtilityStudio** via our [Feedback & Support form](https://webutilitystudio.github.io/barcode-label-maker-privacy/uninstall.html) or via the support link listed on the Chrome Web Store listing page for **Barcode Label Maker**.
+If you have questions about this Privacy Policy, you can contact **WebUtilityStudio** via our [Help & Support page](https://webutilitystudio.github.io/barcode-label-maker-privacy/support.html) or via the support link listed on the Chrome Web Store listing page for **Barcode Label Maker**.
