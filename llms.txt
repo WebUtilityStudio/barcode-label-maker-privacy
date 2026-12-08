@@ -35,11 +35,14 @@ Barcode Label Maker helps e-commerce sellers, warehouse teams, logistics coordin
 - **Zero Network Calls & Zero Analytics**: No external CDNs, tracking pixels, cookies, telemetry, or remote API requests.
 - **Minimal MV3 Permissions**: Only `sidePanel` and `storage` (`chrome.storage.local`). `host_permissions` is empty; the extension never accesses or reads visited tab content.
 - **54 CWS Locales**: Complete localized UI strings (`public/_locales/`) and Chrome Web Store metadata (`store-listings/`).
+- **GS1 & FNSKU Disclaimer**: Calculates check digits and generates/prints barcode graphics (EAN-13, UPC-A, Code 128, ITF-14), but does **not** issue official GS1 identifiers. For **FNSKU**, prints codes already issued by the user's marketplace; marketplace-specific label compliance is verified separately.
 
-## Official Links
+## Sample Files & Official Links
 
 - Chrome Web Store: https://chromewebstore.google.com/detail/barcode-label-maker/hefkbaofiaphnidfkfmdfhbhhppogjlm
 - Landing Page: https://webutilitystudio.github.io/barcode-label-maker-privacy/
+- Sample SKUs CSV: https://webutilitystudio.github.io/barcode-label-maker-privacy/samples/sample-skus.csv
+- Sample A4 Sheet PDF: https://webutilitystudio.github.io/barcode-label-maker-privacy/samples/sample-barcode-sheet.pdf
 - Privacy Policy: https://webutilitystudio.github.io/barcode-label-maker-privacy/privacy.html
 - Privacy Policy (Markdown): https://webutilitystudio.github.io/barcode-label-maker-privacy/PRIVACY.md
 - Help, FAQ & Support: https://webutilitystudio.github.io/barcode-label-maker-privacy/support.html

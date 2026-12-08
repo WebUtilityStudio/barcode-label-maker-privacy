@@ -6,7 +6,7 @@
     <title>Barcode Label Maker — Offline Chrome Side Panel Barcode & Label Generator</title>
     <meta
       name="description"
-      content="Generate, customize, batch export (CSV/TXT to ZIP), and print thermal (58x40 mm, 4x6 in) & A4/US Letter barcode labels 100% offline in Chrome Side Panel. Supports Code 128, EAN-13, UPC-A, EAN-8, UPC-E, ITF-14, Code 39, Code 93, and Codabar."
+      content="Paste SKUs or import a CSV. Print barcode labels on thermal rolls, A4, or US Letter. Runs offline in Chrome Side Panel. Supports EAN-13, UPC-A, Code 128, ITF-14, 300 DPI PNG, SVG, and batch ZIP."
     />
     <link rel="canonical" href="https://webutilitystudio.github.io/barcode-label-maker-privacy/" />
     <link rel="alternate" type="text/plain" title="LLM Context" href="./llms.txt" />
@@ -525,6 +525,14 @@
                   "@type": "Answer",
                   "text": "sidePanel keeps the generator open beside spreadsheets, ERP tools, and marketplace seller dashboards without closing on tab clicks. storage saves preferences and recent barcode history locally on your device. No host permissions are requested."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Barcode Label Maker issue official GS1 prefixes or FNSKU codes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The extension computes check digits and draws barcode graphics locally for EAN-13, UPC-A, Code 128, and ITF-14, but does not assign official GS1 identifiers. For FNSKU labels, it renders the code already issued by your marketplace; verify marketplace-specific label compliance separately."
+                }
               }
             ]
           }
@@ -585,9 +593,7 @@
           </div>
           <h1>Offline Barcode &amp; Label Generator Inside Chrome Side Panel</h1>
           <p class="lead">
-            Create retail-ready Code 128, EAN-13, UPC-A, and ITF-14 labels alongside spreadsheets and
-            seller dashboards. Export 300 DPI PNG, crisp vector SVG, batch ZIP archives, and exact
-            thermal or A4 print sheets with zero cloud uploads.
+            Paste SKUs or import a CSV. Print barcode labels on thermal rolls, A4, or US Letter. Runs offline. Generates Code 128, EAN-13, UPC-A, ITF-14, and five more formats beside open spreadsheets with 300 DPI PNG, vector SVG, and batch ZIP export.
           </p>
           <div class="cta-group">
             <a
@@ -598,15 +604,15 @@
             >
               Add to Chrome
             </a>
+            <a class="btn btn-emerald" href="#sample-files">Try sample CSV</a>
             <a
-              class="btn btn-emerald"
+              class="btn btn-outline"
               href="https://www.youtube.com/watch?v=z8OhbtJH3Po"
               target="_blank"
               rel="noopener noreferrer"
             >
               Watch Demo Video
             </a>
-            <a class="btn btn-outline" href="#standards">9 Supported Standards</a>
             <a class="btn btn-outline" href="./privacy.html">Read Privacy Policy</a>
             <a
               class="btn btn-outline"
@@ -708,6 +714,78 @@
               Print exact millimeter thermal rolls (58×40 mm, 43×25 mm, 50×30 mm, 4×6 in) with a
               Borderless mode toggle or multi-SKU A4 (3×8) and US Letter (3×10) sheets.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sample-files">
+        <h2 class="section-title">Test With Sample Files</h2>
+        <p class="section-sub">
+          Download a ready-to-import 6-item CSV (EAN-13, UPC-A, and Code 128) or inspect a sample A4 print sheet PDF exported offline.
+        </p>
+        <div class="hero" style="padding: 8px 0 18px;">
+          <div class="card">
+            <h3>Ready-to-Use CSV &amp; A4 Sheet PDF</h3>
+            <p style="margin-bottom: 14px;">
+              Import <code>sample-skus.csv</code> directly in the extension's <strong>Batch</strong> tab or open <code>sample-barcode-sheet.pdf</code> to preview 2&times;3 cut-grid formatting before printing.
+            </p>
+            <div class="cta-group" style="margin-bottom: 16px;">
+              <a class="btn btn-primary" href="./samples/sample-skus.csv" download>Download sample-skus.csv</a>
+              <a class="btn btn-outline" href="./samples/sample-barcode-sheet.pdf" download>Download sample-barcode-sheet.pdf</a>
+            </div>
+            <div style="padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-alt); font-size: 13px; color: var(--muted);">
+              <strong style="color: var(--text);">GS1 &amp; FNSKU Disclaimer:</strong> Barcode Label Maker calculates check digits and generates/prints barcode graphics (EAN-13, UPC-A, Code 128, ITF-14), but <strong>does not assign official GS1 identifiers</strong>. For <strong>FNSKU</strong>, it prints codes already issued by your marketplace; verify compliance with marketplace label requirements separately.
+            </div>
+          </div>
+
+          <div class="preview-card" aria-label="Visual Code 128 label example">
+            <div class="label-sheet-mock">
+              <div class="label-header">WIRELESS SCANNER DESK STAND</div>
+              <svg viewBox="0 0 260 88" width="240" height="82" role="img" aria-label="Sample Code 128 Barcode SKU-2048-BLK">
+                <rect width="260" height="88" fill="#ffffff" />
+                <g fill="#0f172a">
+                  <rect x="14" y="6" width="4" height="56" />
+                  <rect x="20" y="6" width="2" height="56" />
+                  <rect x="25" y="6" width="5" height="56" />
+                  <rect x="34" y="6" width="2" height="56" />
+                  <rect x="39" y="6" width="6" height="56" />
+                  <rect x="48" y="6" width="3" height="56" />
+                  <rect x="55" y="6" width="2" height="56" />
+                  <rect x="61" y="6" width="6" height="56" />
+                  <rect x="70" y="6" width="4" height="56" />
+                  <rect x="78" y="6" width="2" height="56" />
+                  <rect x="84" y="6" width="5" height="56" />
+                  <rect x="93" y="6" width="3" height="56" />
+                  <rect x="100" y="6" width="6" height="56" />
+                  <rect x="110" y="6" width="2" height="56" />
+                  <rect x="116" y="6" width="5" height="56" />
+                  <rect x="125" y="6" width="3" height="56" />
+                  <rect x="132" y="6" width="2" height="56" />
+                  <rect x="138" y="6" width="6" height="56" />
+                  <rect x="148" y="6" width="4" height="56" />
+                  <rect x="156" y="6" width="2" height="56" />
+                  <rect x="162" y="6" width="5" height="56" />
+                  <rect x="171" y="6" width="3" height="56" />
+                  <rect x="178" y="6" width="6" height="56" />
+                  <rect x="188" y="6" width="2" height="56" />
+                  <rect x="194" y="6" width="5" height="56" />
+                  <rect x="203" y="6" width="4" height="56" />
+                  <rect x="211" y="6" width="2" height="56" />
+                  <rect x="217" y="6" width="6" height="56" />
+                  <rect x="227" y="6" width="3" height="56" />
+                  <rect x="234" y="6" width="5" height="56" />
+                  <rect x="242" y="6" width="4" height="56" />
+                </g>
+                <text x="130" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" fill="#0f172a">
+                  SKU-2048-BLK
+                </text>
+              </svg>
+              <div class="label-footer">CODE 128 · $24.90 · A4 / 58×40 MM</div>
+            </div>
+            <div class="mock-meta">
+              <span>Format: Code 128 (Visual Example)</span>
+              <span>Row 5 in sample-skus.csv</span>
+            </div>
           </div>
         </div>
       </section>
@@ -856,6 +934,15 @@
               <code>sidePanel</code> keeps the generator open beside spreadsheets, ERP tools, and
               marketplace seller dashboards without closing on tab clicks. <code>storage</code> saves
               preferences and recent barcode history locally on your device. No host permissions are requested.
+            </p>
+          </details>
+          <details>
+            <summary>Does Barcode Label Maker issue official GS1 identifiers or FNSKU codes?</summary>
+            <p>
+              No. The extension calculates check digits and generates/prints barcode graphics
+              (EAN-13, UPC-A, Code 128, ITF-14), but <strong>does not assign official GS1 identifiers</strong>.
+              For <strong>FNSKU</strong>, it renders codes already issued by your marketplace; compliance
+              with specific marketplace label rules must be verified separately.
             </p>
           </details>
         </div>
